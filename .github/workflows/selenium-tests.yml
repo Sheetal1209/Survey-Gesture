@@ -1,0 +1,56 @@
+name: Selenium TestNG Automation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  selenium-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout Code
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      # Step 2: Set up Java (use Java 17 for Selenium 4+)
+      - name: Set up Java
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      # Step 3: Install Google Chrome
+      - name: Install Google Chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+
+      # Step 4: Verify Chrome Installation
+      - name: Check Chrome Version
+        run: google-chrome --version
+
+      # Step 5: Build & Run TestNG Tests
+      - name: Run Selenium Tests
+        run: mvn clean test
+
+      # Step 6: Upload TestNG Reports as Artifact
+      - name: Upload TestNG Reports
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: TestNG-Reports
+          path: target/surefire-reports/
+
+      # Step 7: Upload Selenium Logs (Optional)
+      - name: Upload Logs
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: Selenium-Logs
+          path: logs/
