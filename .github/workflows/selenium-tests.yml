@@ -15,11 +15,11 @@ jobs:
     steps:
       # Step 1: Checkout Code
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       # Step 2: Set up Java (use Java 17 for Selenium 4+)
       - name: Set up Java
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -42,7 +42,7 @@ jobs:
       # Step 6: Upload TestNG Reports as Artifact
       - name: Upload TestNG Reports
         if: always()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: TestNG-Reports
           path: target/surefire-reports/
@@ -50,7 +50,7 @@ jobs:
       # Step 7: Upload Selenium Logs (Optional)
       - name: Upload Logs
         if: always()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: Selenium-Logs
           path: logs/
